@@ -1065,7 +1065,7 @@ function checkBoth(){
   const cx=er.left+er.width/2,cy=er.top+er.height/2,slotCx=sr.left+sr.width/2;
   const approach={x:slotCx-cx,y:(sr.top+sr.height-scaledH/2)-cy};
   const inside={x:slotCx-cx,y:(sr.bottom+scaledH/2)-cy};
-  env.style.animation='none';env.style.transition='none';env.style.zIndex='20';
+  env.style.animation='none';env.style.transition='none';env.style.zIndex='20';mb.style.zIndex='25';
   mb.classList.add('open');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim=env.animate([
