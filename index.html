@@ -1058,7 +1058,9 @@ function checkBoth(){
   posting=true;
   ['#sideL','#sideR'].forEach(s=>{const e=document.querySelector(s);if(e)e.replaceChildren()});
   const env=$('#envelope'),mb=$('#mailboxWrap'),slot=$('#slotOpen');
+  if(!env||!mb||!slot||!document.querySelector('#mailboxFront')){console.error('posting: missing mailbox elements');posting=false;return;}
   const er=env.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+  if(!er.width||!er.height||!sr.width||!sr.height){console.error('posting: zero geometry',er,sr);posting=false;return;}
   const endScale=(sr.width*0.92)/er.width,scaledH=er.height*endScale;
   const cx=er.left+er.width/2,cy=er.top+er.height/2,slotCx=sr.left+sr.width/2;
   const approach={x:slotCx-cx,y:(sr.top+sr.height-scaledH/2)-cy};
@@ -1073,7 +1075,8 @@ function checkBoth(){
   ],{duration:reduced?300:2600,fill:'forwards'});
   let finished=false;
   const done=()=>{if(finished)return;finished=true;mb.classList.remove('open');env.style.visibility='hidden';document.querySelectorAll('#snowCv').forEach(c=>c.remove());$('#oceanPage').classList.remove('hidden');const pp=$('#pin');if(pp)pp.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);};
-  anim.onfinish=done;anim.oncancel=done;
+  window.__postingDebug={start:{x:cx,y:cy,w:er.width,h:er.height},slot:{x:sr.left,y:sr.top,w:sr.width,h:sr.height},approach,inside,endScale};
+  anim.onfinish=done;anim.oncancel=()=>{console.error('posting animation cancelled');posting=false;};
 }
 
 /* ---------- scrapbook continue ---------- */
