@@ -681,9 +681,8 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #oysterMsg.show.emerging{animation:paperEmerge 2.4s cubic-bezier(.25,.8,.25,1) forwards}
 #mailboxFront{position:absolute;inset:0;pointer-events:none;z-index:30;clip-path:inset(18.5% 0 0 0);overflow:hidden}#mailboxFront img{width:100%;height:100%;object-fit:contain;display:block}
 #qoqoCat{pointer-events:auto;cursor:pointer}
-#qoqoBubble{position:absolute;left:50%;top:-34px;transform:translate(-50%,6px) scale(.8);background:#fff8ee;color:#7a3b4f;font:600 13px/1 'Dancing Script',cursive;padding:7px 12px;border-radius:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:9}
-#qoqoBubble:after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff8ee;border-bottom:0}
-#qoqoBubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#qoqoBubble{position:absolute;left:50%;top:-30px;transform:translate(-50%,6px);color:#fff3e2;font:italic 600 17px/1 'Lora',serif;letter-spacing:.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;text-shadow:0 2px 10px rgba(0,0,0,.55);z-index:9}
+#qoqoBubble.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <style>#welcome{font-family:'Dancing Script',cursive;font-weight:500;font-size:clamp(38px,10vw,48px);letter-spacing:.04em;text-transform:none;text-align:center;color:#f5f0e6;opacity:1;-webkit-text-stroke:.85px #f5f0e6;text-shadow:0 2px 9px rgba(0,0,0,.9);white-space:nowrap}
 </style><style>#sideL,#sideR{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:4}#sideL{left:-56px}#sideR{right:-56px}
