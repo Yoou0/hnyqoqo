@@ -1718,7 +1718,11 @@ requestAnimationFrame(frame);
 if(!c||!b)return;
 var c2=document.querySelector('#zootCat'),b2=document.querySelector('#zootBubble'),t2;
 if(c2&&b2)c2.addEventListener('click',function(e){e.stopPropagation();b2.classList.add('show');clearTimeout(t2);t2=setTimeout(function(){b2.classList.remove('show')},2200);});
-c.addEventListener('click',function(e){e.stopPropagation();b.classList.add('show');clearTimeout(t);t=setTimeout(function(){b.classList.remove('show')},2200);});
+document.addEventListener('click',function(e){
+function hit(el){var r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}
+if(hit(c)){b.classList.add('show');clearTimeout(t);t=setTimeout(function(){b.classList.remove('show')},2200);}
+else if(c2&&b2&&hit(c2)){b2.classList.add('show');clearTimeout(t2);t2=setTimeout(function(){b2.classList.remove('show')},2200);}
+},true);
 })();
 </script>
 </body>
